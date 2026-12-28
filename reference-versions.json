@@ -1,0 +1,140 @@
+{
+  "kind": "reference-versions",
+  "schemaVersion": 1,
+  "version": "2026-12-28",
+  "generatedAt": "2026-12-28T00:00:00Z",
+  "provenance": [
+    {
+      "source": "Broadcom, note di rilascio vCenter 8.0 U3n",
+      "url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3n-release-notes.html",
+      "asOf": "2026-12-28",
+      "confidence": "verified"
+    },
+    {
+      "source": "Broadcom, note di rilascio ESXi 8.0 U3m",
+      "url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/esxi-update-and-patch-release-notes/vsphere-esxi-80u3m-release-notes.html",
+      "asOf": "2026-12-28",
+      "confidence": "verified"
+    },
+    {
+      "source": "Red Hat, MTV 2.12",
+      "url": "https://www.redhat.com/en/blog/storage-processing-accelerates-vm-migrations-migration-toolkit-virtualization-212",
+      "asOf": "2026-12-28",
+      "confidence": "verified"
+    },
+    {
+      "source": "GitHub Releases KubeVirt e IBM block CSI",
+      "url": "https://github.com/kubevirt/kubevirt/releases",
+      "asOf": "2026-12-28",
+      "confidence": "verified"
+    },
+    {
+      "source": "Proxmox, driver VirtIO",
+      "url": "https://pve.proxmox.com/wiki/Windows_VirtIO_Drivers",
+      "asOf": "2026-12-28",
+      "confidence": "verified"
+    },
+    {
+      "source": "endoflife.date (OpenShift, Proxmox VE, Veeam)",
+      "url": "https://endoflife.date",
+      "asOf": "2026-12-28",
+      "confidence": "community"
+    },
+    {
+      "source": "IBM Community, Fusion 2.14",
+      "url": "https://community.ibm.com/community/user/blogs/michael-kieran/2026/09/02/ibm-fusion-214",
+      "asOf": "2026-12-28",
+      "confidence": "community"
+    },
+    {
+      "source": "NSX 4.2 e versioni minime di tutti i componenti",
+      "url": "https://knowledge.broadcom.com/external/article/317797/build-numbers-and-versions-of-vmware-nsx.html",
+      "asOf": "2026-12-28",
+      "confidence": "estimated",
+      "note": "Da confermare"
+    }
+  ],
+  "entries": {
+    "components": [
+      {
+        "key": "vcenter",
+        "label": "VMware vCenter Server",
+        "current": "8.0u3",
+        "minimum": "7.0u3",
+        "build": "26005925",
+        "note": "8.0 Update 3n del 17 dicembre 2026."
+      },
+      {
+        "key": "esxi",
+        "label": "VMware ESXi",
+        "current": "8.0u3",
+        "minimum": "7.0u3",
+        "build": "25926933",
+        "note": "8.0 Update 3m del 19 novembre 2026. vmx-21 è la hardware version più alta della serie 8.0."
+      },
+      {
+        "key": "vmx",
+        "label": "Virtual hardware version",
+        "current": "vmx-21",
+        "minimum": "vmx-14"
+      },
+      {
+        "key": "nsx",
+        "label": "VMware NSX",
+        "current": "4.2",
+        "minimum": "3.2"
+      },
+      {
+        "key": "mtv",
+        "label": "Migration Toolkit for Virtualization",
+        "current": "2.12",
+        "minimum": "2.5",
+        "note": "Allineata a OpenShift 4.22. Esiste anche la 5.0."
+      },
+      {
+        "key": "kubevirt",
+        "label": "KubeVirt",
+        "current": "1.10",
+        "minimum": "1.0"
+      },
+      {
+        "key": "openshift",
+        "label": "Red Hat OpenShift",
+        "current": "4.22",
+        "minimum": "4.20",
+        "note": "4.22 in supporto fino al 31 dicembre 2027. Esiste anche la 5.0."
+      },
+      {
+        "key": "proxmox",
+        "label": "Proxmox VE",
+        "current": "9.3",
+        "minimum": "9.0"
+      },
+      {
+        "key": "ibm-fusion",
+        "label": "IBM Storage Fusion",
+        "current": "2.14",
+        "minimum": "2.6"
+      },
+      {
+        "key": "veeam",
+        "label": "Veeam Backup & Replication",
+        "current": "13.2",
+        "minimum": "12.3"
+      },
+      {
+        "key": "ibm-block-csi",
+        "label": "IBM block CSI driver",
+        "current": "1.15",
+        "minimum": "1.11"
+      },
+      {
+        "key": "virtio-win",
+        "label": "virtio-win (driver Windows)",
+        "current": "0.1.302",
+        "minimum": "0.1.240",
+        "note": "Da installare prima della conversione: senza, Windows non trova il disco e va in BSOD."
+      }
+    ]
+  }
+}

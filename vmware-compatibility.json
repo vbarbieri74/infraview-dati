@@ -1,0 +1,356 @@
+{
+  "kind": "vmware-compatibility",
+  "schemaVersion": 1,
+  "version": "2026-12-28.2",
+  "generatedAt": "2026-12-28T00:00:00Z",
+  "provenance": [
+    {
+      "source": "Broadcom Product Interoperability Matrix",
+      "url": "https://interopmatrix.broadcom.com/Interoperability",
+      "asOf": "2026-05-28",
+      "confidence": "verified",
+      "note": "Percorsi di upgrade e versioni minime di vCenter: export della matrice, importato a mano."
+    },
+    {
+      "source": "endoflife.date",
+      "url": "https://endoflife.date/api/vmware-esxi.json",
+      "asOf": "2026-05-28",
+      "confidence": "community",
+      "note": "Date di fine supporto. Fonte comunitaria: da confermare sul lifecycle Broadcom prima di citarla in offerta."
+    },
+    {
+      "source": "Revisione interna",
+      "asOf": "2026-08-27",
+      "confidence": "verified",
+      "verifiedBy": "InfraView F0",
+      "note": "Alias leggibili dei guest OS ritirati. Due voci restano marcate needsReview e non producono finding."
+    },
+    {
+      "source": "VMware vSphere Web Services API — GuestOsIdentifier",
+      "url": "https://developer.broadcom.com/xapis/vsphere-web-services-api/latest/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html",
+      "asOf": "2026-12-28",
+      "confidence": "verified",
+      "note": "Controllati solo gli identificativi dei guest OS: 9 non esistevano e sono stati corretti. Le versioni lastSupportedVsphere non sono state riverificate."
+    },
+    {
+      "source": "Broadcom, fine del supporto generale vSphere 7.0",
+      "url": "https://knowledge.broadcom.com/external/article/415405/end-of-general-support-for-vsphere-70.html",
+      "asOf": "2026-12-28",
+      "confidence": "verified"
+    },
+    {
+      "source": "endoflife.date (fine della guida tecnica)",
+      "url": "https://endoflife.date/esxi",
+      "asOf": "2026-12-28",
+      "confidence": "community"
+    }
+  ],
+  "entries": {
+    "vsphere": {
+      "6.7u3": {
+        "label": "vSphere 6.7 U3",
+        "minHwVersion": 7,
+        "directUpgradeFrom": [
+          "6.5"
+        ],
+        "minVcenterVersion": "6.7",
+        "endOfGeneralSupport": "2022-10-15",
+        "deprecatedFeatures": [
+          "DhcpService",
+          "FlexClient"
+        ],
+        "endOfTechnicalGuidance": "2023-11-15"
+      },
+      "7.0u3": {
+        "label": "vSphere 7.0 U3",
+        "minHwVersion": 11,
+        "directUpgradeFrom": [
+          "6.7"
+        ],
+        "minVcenterVersion": "7.0",
+        "endOfGeneralSupport": "2025-10-02",
+        "deprecatedFeatures": [
+          "VMFS3",
+          "MMR_TPS_default"
+        ],
+        "endOfTechnicalGuidance": "2027-04-02"
+      },
+      "8.0": {
+        "label": "vSphere 8.0",
+        "minHwVersion": 14,
+        "directUpgradeFrom": [
+          "7.0",
+          "7.0u1",
+          "7.0u2",
+          "7.0u3"
+        ],
+        "minVcenterVersion": "8.0",
+        "endOfGeneralSupport": "2027-10-11",
+        "endOfTechnicalGuidance": "2029-10-11"
+      },
+      "8.0u1": {
+        "label": "vSphere 8.0 U1",
+        "minHwVersion": 14,
+        "directUpgradeFrom": [
+          "7.0u3",
+          "8.0"
+        ],
+        "minVcenterVersion": "8.0u1",
+        "endOfGeneralSupport": "2027-10-11",
+        "endOfTechnicalGuidance": "2029-10-11"
+      },
+      "8.0u2": {
+        "label": "vSphere 8.0 U2",
+        "minHwVersion": 14,
+        "directUpgradeFrom": [
+          "7.0u3",
+          "8.0",
+          "8.0u1"
+        ],
+        "minVcenterVersion": "8.0u2",
+        "endOfGeneralSupport": "2027-10-11",
+        "endOfTechnicalGuidance": "2029-10-11"
+      },
+      "8.0u3": {
+        "label": "vSphere 8.0 U3",
+        "minHwVersion": 14,
+        "directUpgradeFrom": [
+          "7.0u3",
+          "8.0",
+          "8.0u1",
+          "8.0u2"
+        ],
+        "minVcenterVersion": "8.0u3",
+        "endOfGeneralSupport": "2027-10-11",
+        "endOfTechnicalGuidance": "2029-10-11"
+      }
+    },
+    "guestOsRetired": {
+      "winXPProGuest": {
+        "lastSupportedVsphere": "6.7",
+        "reason": "Windows XP EOL",
+        "aliases": [
+          "windows xp"
+        ]
+      },
+      "winXPPro64Guest": {
+        "lastSupportedVsphere": "6.7",
+        "aliases": [
+          "windows xp"
+        ]
+      },
+      "winNetEnterpriseGuest": {
+        "lastSupportedVsphere": "6.7",
+        "reason": "Win 2003 EOL",
+        "aliases": [
+          "windows server 2003",
+          "windows 2003",
+          "win2003"
+        ]
+      },
+      "winNetEnterprise64Guest": {
+        "lastSupportedVsphere": "6.7",
+        "aliases": [
+          "windows server 2003",
+          "windows 2003",
+          "win2003"
+        ]
+      },
+      "winNetStandardGuest": {
+        "lastSupportedVsphere": "6.7",
+        "aliases": [
+          "windows server 2003",
+          "windows 2003",
+          "win2003"
+        ]
+      },
+      "winNetWebGuest": {
+        "lastSupportedVsphere": "6.7",
+        "aliases": [
+          "windows server 2003",
+          "windows 2003",
+          "win2003"
+        ]
+      },
+      "winNetBusinessGuest": {
+        "lastSupportedVsphere": "6.7",
+        "aliases": [
+          "windows server 2003",
+          "windows 2003",
+          "win2003"
+        ]
+      },
+      "winVistaGuest": {
+        "lastSupportedVsphere": "7.0",
+        "aliases": [
+          "windows vista"
+        ]
+      },
+      "winVista64Guest": {
+        "lastSupportedVsphere": "7.0",
+        "aliases": [
+          "windows vista"
+        ]
+      },
+      "winLonghornGuest": {
+        "lastSupportedVsphere": "7.0",
+        "aliases": [
+          "windows server 2008",
+          "windows 2008"
+        ]
+      },
+      "winLonghorn64Guest": {
+        "lastSupportedVsphere": "7.0",
+        "aliases": [
+          "windows server 2008",
+          "windows 2008"
+        ]
+      },
+      "windows7_64Guest": {
+        "lastSupportedVsphere": "8.0",
+        "reason": "Win 7 supported via OEM ext.",
+        "aliases": [
+          "windows 7"
+        ]
+      },
+      "windows8Server64Guest": {
+        "lastSupportedVsphere": "7.0",
+        "needsReview": "lastSupportedVsphere 7.0 incoerente con il supporto noto di Windows Server 2012",
+        "aliases": [
+          "windows server 2012",
+          "windows server 2012 r2"
+        ]
+      },
+      "windows7Server64Guest": {
+        "lastSupportedVsphere": "8.0",
+        "aliases": [
+          "windows server 2008 r2",
+          "windows 2008 r2"
+        ]
+      },
+      "rhel3Guest": {
+        "lastSupportedVsphere": "6.7",
+        "aliases": [
+          "red hat enterprise linux 3",
+          "rhel 3"
+        ]
+      },
+      "rhel4Guest": {
+        "lastSupportedVsphere": "6.7",
+        "aliases": [
+          "red hat enterprise linux 4",
+          "rhel 4"
+        ]
+      },
+      "rhel5Guest": {
+        "lastSupportedVsphere": "7.0",
+        "reason": "RHEL 5 EOL March 2017",
+        "aliases": [
+          "red hat enterprise linux 5",
+          "rhel 5"
+        ]
+      },
+      "rhel6Guest": {
+        "lastSupportedVsphere": "8.0u3",
+        "aliases": [
+          "red hat enterprise linux 6",
+          "rhel 6"
+        ]
+      },
+      "centosGuest": {
+        "lastSupportedVsphere": "7.0",
+        "needsReview": "chiave generica: senza numero di release non è distinguibile da CentOS 6/7"
+      },
+      "centos6Guest": {
+        "lastSupportedVsphere": "8.0u3",
+        "aliases": [
+          "centos 6"
+        ]
+      },
+      "centos7Guest": {
+        "lastSupportedVsphere": "8.0u3",
+        "aliases": [
+          "centos 7"
+        ]
+      },
+      "ubuntu 10.04": {
+        "lastSupportedVsphere": "7.0",
+        "aliases": [
+          "ubuntu 10.04"
+        ],
+        "reason": "VMware non ha un identificativo per questa release: si riconosce dal nome (VMware Tools)."
+      },
+      "ubuntu 12.04": {
+        "lastSupportedVsphere": "7.0",
+        "aliases": [
+          "ubuntu 12.04"
+        ],
+        "reason": "VMware non ha un identificativo per questa release: si riconosce dal nome (VMware Tools)."
+      },
+      "ubuntu 14.04": {
+        "lastSupportedVsphere": "8.0",
+        "aliases": [
+          "ubuntu 14.04"
+        ],
+        "reason": "VMware non ha un identificativo per questa release: si riconosce dal nome (VMware Tools)."
+      },
+      "sles10Guest": {
+        "lastSupportedVsphere": "6.7",
+        "aliases": [
+          "suse linux enterprise server 10",
+          "sles 10"
+        ]
+      },
+      "sles11Guest": {
+        "lastSupportedVsphere": "8.0u3",
+        "aliases": [
+          "suse linux enterprise server 11",
+          "sles 11"
+        ]
+      },
+      "oracle linux 5": {
+        "lastSupportedVsphere": "7.0",
+        "aliases": [
+          "oracle linux 5"
+        ],
+        "reason": "VMware non ha un identificativo per questa release: si riconosce dal nome (VMware Tools)."
+      },
+      "oracleLinux6Guest": {
+        "lastSupportedVsphere": "8.0u3",
+        "aliases": [
+          "oracle linux 6"
+        ]
+      },
+      "solaris10Guest": {
+        "lastSupportedVsphere": "7.0",
+        "aliases": [
+          "solaris 10"
+        ]
+      },
+      "solaris11_64Guest": {
+        "lastSupportedVsphere": "8.0u3",
+        "aliases": [
+          "solaris 11"
+        ]
+      }
+    },
+    "powercli": {
+      "13.0+": {
+        "supports": [
+          "7.0u3",
+          "8.0",
+          "8.0u1",
+          "8.0u2",
+          "8.0u3"
+        ]
+      },
+      "12.x": {
+        "supports": [
+          "6.7u3",
+          "7.0u3",
+          "8.0"
+        ]
+      }
+    }
+  }
+}
