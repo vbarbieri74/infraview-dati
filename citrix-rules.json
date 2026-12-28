@@ -1,0 +1,195 @@
+{
+  "kind": "citrix-rules",
+  "schemaVersion": 1,
+  "version": "2026.12.28",
+  "generatedAt": "2026-12-28T00:00:00Z",
+  "provenance": [
+    {
+      "source": "Microsoft, dimensionamento degli host di sessione",
+      "asOf": "2026-12-28",
+      "confidence": "verified",
+      "url": "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/virtual-machine-recs",
+      "note": "Massimo utenti per vCPU: leggero 6, medio 4, pesante 2, power 1."
+    },
+    {
+      "source": "Microsoft, FSLogix",
+      "asOf": "2026-12-28",
+      "confidence": "verified",
+      "url": "https://learn.microsoft.com/en-us/fslogix/concepts-container-storage-options",
+      "note": "10 IOPS a regime e 50 all'accesso per utente; contenitore predefinito da 30 GB."
+    },
+    {
+      "source": "NetScaler, scheda prodotto",
+      "asOf": "2026-12-28",
+      "confidence": "verified",
+      "url": "https://www.netscaler.com/content/dam/eds-netscaler/documents/data-sheet/netscaler-data-sheet.pdf",
+      "note": "Modelli e valori massimi in vendita."
+    },
+    {
+      "source": "Citrix, Single Server Scalability",
+      "asOf": "2026-12-28",
+      "confidence": "community",
+      "url": "https://docs.citrix.com/en-us/tech-zone/design/design-decisions/single-server-scalability",
+      "note": "Rapporto vCPU/core di 2:1 indicato come spesso ottimale. Il 3:1 dello scenario Consolidato è una stima."
+    },
+    {
+      "source": "Soglie dei controlli, RAM per utente, utenti per VDA e per Delivery Controller, margini",
+      "asOf": "2026-12-28",
+      "confidence": "estimated",
+      "note": "Valori della vecchia app: nessuna fonte ufficiale trovata."
+    }
+  ],
+  "entries": {
+    "checks": {
+      "warnFactor": 1.5,
+      "cvad": {
+        "minDdcCount": 2,
+        "minStorefrontCount": 2,
+        "maxLogonP95Seconds": 45,
+        "maxFailureRatePct": 2,
+        "reference": "https://docs.citrix.com/en-us/citrix-virtual-apps-desktops"
+      },
+      "hypervisor": {
+        "maxCpuReadyPctPeak": 5,
+        "maxCpuOvercommit": 5,
+        "maxRamUsagePctAvg": 85,
+        "failRamUsagePctAvg": 95,
+        "maxDatastoreUsedPct": 80,
+        "failDatastoreUsedPct": 90,
+        "reference": "https://blogs.vmware.com/cloud-foundation/2025/06/04/vcpu-to-pcpu-ratio-guidelines/"
+      },
+      "netscaler": {
+        "requireHA": true,
+        "maxThroughputSaturationPct": 70,
+        "minTlsVersion": "1.2",
+        "reference": "https://docs.netscaler.com/en-us/citrix-adc"
+      },
+      "fslogix": {
+        "maxStorageUsedPct": 80,
+        "failStorageUsedPct": 90,
+        "maxContainerSizeGB": 30,
+        "reference": "https://learn.microsoft.com/en-us/fslogix/concepts-container-storage-options"
+      }
+    },
+    "sizing": {
+      "profiles": [
+        {
+          "name": "light",
+          "userPct": 20,
+          "vcpuPerUser": 0.17,
+          "ramGbPerUser": 1.5,
+          "note": "Office, web, posta"
+        },
+        {
+          "name": "medium",
+          "userPct": 60,
+          "vcpuPerUser": 0.25,
+          "ramGbPerUser": 2.5,
+          "note": "Office, browser pesante, una o due applicazioni aziendali"
+        },
+        {
+          "name": "heavy",
+          "userPct": 18,
+          "vcpuPerUser": 0.5,
+          "ramGbPerUser": 4,
+          "note": "CAD leggero, GIS, BI, sviluppo"
+        },
+        {
+          "name": "power",
+          "userPct": 2,
+          "vcpuPerUser": 1,
+          "ramGbPerUser": 8,
+          "note": "CAD pesante o GPU"
+        }
+      ],
+      "overheadVcpuPct": 10,
+      "overheadRamPct": 15,
+      "measuredMaxCpuPct": 80,
+      "usersPerMultiSessionVda": 22,
+      "usersPerDdc": 5000,
+      "storefronts": 2,
+      "fslogix": {
+        "defaultAvgContainerGB": 3,
+        "defaultGrowthGBPerUserPerYear": 1,
+        "iopsPerActiveUser": 10,
+        "bufferPct": 30,
+        "dfsAboveNamedUsers": 2000,
+        "backend": "NetApp ONTAP SMB con SnapMirror, oppure Pure Storage FlashBlade"
+      },
+      "scenarios": [
+        {
+          "key": "baseline",
+          "label": "Rinnovo",
+          "labelEn": "Refresh",
+          "description": "Rinnovo tecnologico con un'infrastruttura simile a quella di oggi",
+          "descriptionEn": "Technology refresh with a footprint like today's",
+          "coresPerHost": 32,
+          "ramPerHostGB": 512,
+          "cpuOvercommit": 2,
+          "ramHeadroomPct": 15,
+          "minHosts": 3,
+          "nPlus": 1
+        },
+        {
+          "key": "consolidato",
+          "label": "Consolidato",
+          "labelEn": "Consolidated",
+          "description": "Densità più alta: meno host, più potenti",
+          "descriptionEn": "Higher density: fewer, more powerful hosts",
+          "coresPerHost": 48,
+          "ramPerHostGB": 1024,
+          "cpuOvercommit": 3,
+          "ramHeadroomPct": 12,
+          "minHosts": 3,
+          "nPlus": 1
+        },
+        {
+          "key": "cloud-hybrid",
+          "label": "Ibrido",
+          "labelEn": "Hybrid",
+          "description": "Parte principale in sede e picchi su Azure DaaS: qui è calcolata tutta in sede, la parte in cloud non è detratta",
+          "descriptionEn": "Core on premises and bursts on Azure DaaS: here everything is computed on premises, the cloud part is not subtracted",
+          "coresPerHost": 32,
+          "ramPerHostGB": 512,
+          "cpuOvercommit": 2,
+          "ramHeadroomPct": 15,
+          "minHosts": 2,
+          "nPlus": 1
+        }
+      ],
+      "netscalerHeadroomPct": 50,
+      "netscalerModels": [
+        {
+          "model": "VPX 1G",
+          "form": "VPX",
+          "throughputMbps": 1000,
+          "sslTps": 4000
+        },
+        {
+          "model": "VPX 5G",
+          "form": "VPX",
+          "throughputMbps": 5000,
+          "sslTps": 6000
+        },
+        {
+          "model": "VPX 10G",
+          "form": "VPX",
+          "throughputMbps": 10000,
+          "sslTps": 11000
+        },
+        {
+          "model": "MPX 9200Z",
+          "form": "MPX",
+          "throughputMbps": 95000,
+          "sslTps": 112000
+        },
+        {
+          "model": "MPX 17000Z",
+          "form": "MPX",
+          "throughputMbps": 350000,
+          "sslTps": 219000
+        }
+      ]
+    }
+  }
+}

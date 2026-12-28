@@ -1,0 +1,176 @@
+{
+  "kind": "storage-catalog",
+  "schemaVersion": 1,
+  "version": "2026.12.28",
+  "generatedAt": "2026-12-28T00:00:00Z",
+  "provenance": [
+    {
+      "source": "IBM Redbooks, FlashSystem 9500 (Storage Virtualize 8.7)",
+      "asOf": "2026-12-28",
+      "confidence": "verified",
+      "url": "https://www.redbooks.ibm.com/redpapers/pdfs/redp5742.pdf"
+    },
+    {
+      "source": "IBM Redbooks, FlashSystem 7300 (Storage Virtualize 8.7)",
+      "asOf": "2026-12-28",
+      "confidence": "verified",
+      "url": "https://www.redbooks.ibm.com/redpapers/pdfs/redp5741.pdf"
+    },
+    {
+      "source": "IBM, ciclo di vita FlashSystem 5300",
+      "asOf": "2026-12-28",
+      "confidence": "verified",
+      "url": "https://www.ibm.com/support/pages/node/7257775"
+    },
+    {
+      "source": "IT Jungle e NAND Research, FlashSystem 5600, 7600 e 9600",
+      "asOf": "2026-12-28",
+      "confidence": "community",
+      "url": "https://www.itjungle.com/2026/02/16/ibm-takes-on-the-memory-crunch-with-new-flashsystem-lineup/"
+    },
+    {
+      "source": "FlashSystem 5045, espansioni del 5300 e capacità utile dei nuovi modelli",
+      "asOf": "2026-12-28",
+      "confidence": "estimated",
+      "note": "Da confermare con IBM Storage Modeller."
+    }
+  ],
+  "entries": {
+    "models": [
+      {
+        "model": "IBM FlashSystem 5045",
+        "key": "fs5045",
+        "line": "IBM FlashSystem",
+        "tier": "entry",
+        "nvme": false,
+        "controlEnclosureSlots": 24,
+        "maxExpansions": 20,
+        "driveSlotsPerExpansion": 24,
+        "maxDrives": 440,
+        "driveOptionsTb": [
+          1.92,
+          3.84,
+          7.68,
+          15.36
+        ],
+        "notes": "Entry SAS/SSD. Limiti di espansione da confermare con IBM."
+      },
+      {
+        "model": "IBM FlashSystem 5300",
+        "key": "fs5300",
+        "line": "IBM FlashSystem",
+        "tier": "entry",
+        "nvme": true,
+        "controlEnclosureSlots": 12,
+        "maxExpansions": 12,
+        "driveSlotsPerExpansion": 24,
+        "maxDrives": 428,
+        "driveOptionsTb": [
+          4.8,
+          9.6,
+          19.2,
+          38.4
+        ],
+        "maxRawTb": 460.8,
+        "notes": "1U NVMe. Capacità del solo control enclosure. Non più in vendita dal 30 giugno 2026. Espansioni da confermare con IBM."
+      },
+      {
+        "model": "IBM FlashSystem 7300",
+        "key": "fs7300",
+        "line": "IBM FlashSystem",
+        "tier": "midrange",
+        "nvme": true,
+        "controlEnclosureSlots": 24,
+        "maxExpansions": 12,
+        "driveSlotsPerExpansion": 24,
+        "maxDrives": 312,
+        "driveOptionsTb": [
+          4.8,
+          9.6,
+          19.2,
+          38.4
+        ],
+        "maxRawTb": 921.6,
+        "maxUsableTb": 829,
+        "notes": "Capacità del solo control enclosure. La guida IBM riporta 829 e, in una tabella, 663 TiB. Non più in vendita dal 2026."
+      },
+      {
+        "model": "IBM FlashSystem 9500",
+        "key": "fs9500",
+        "line": "IBM FlashSystem",
+        "tier": "high-end",
+        "nvme": true,
+        "controlEnclosureSlots": 48,
+        "maxExpansions": 6,
+        "driveSlotsPerExpansion": 24,
+        "maxDrives": 192,
+        "driveOptionsTb": [
+          4.8,
+          9.6,
+          19.2,
+          38.4
+        ],
+        "maxRawTb": 1843.2,
+        "maxUsableTb": 1834,
+        "notes": "Capacità di un control enclosure da 48 dischi. Non più in vendita dal 30 giugno 2026."
+      },
+      {
+        "model": "IBM FlashSystem 5600",
+        "key": "fs5600",
+        "line": "IBM FlashSystem",
+        "tier": "entry",
+        "nvme": true,
+        "controlEnclosureSlots": 12,
+        "maxExpansions": 2,
+        "driveOptionsTb": [
+          6.6,
+          13.2,
+          26.4,
+          52.8
+        ],
+        "maxRawTb": 633.6,
+        "maxUsableTb": 400,
+        "notes": "1U. Espansioni SAS con dischi meccanici."
+      },
+      {
+        "model": "IBM FlashSystem 7600",
+        "key": "fs7600",
+        "line": "IBM FlashSystem",
+        "tier": "midrange",
+        "nvme": true,
+        "controlEnclosureSlots": 32,
+        "maxExpansions": 0,
+        "driveOptionsTb": [
+          6.6,
+          13.2,
+          26.4,
+          52.8
+        ],
+        "maxRawTb": 1689.6,
+        "maxUsableTb": 1200,
+        "notes": "2U. Senza espansioni SAS.",
+        "maxDrives": 32
+      },
+      {
+        "model": "IBM FlashSystem 9600",
+        "key": "fs9600",
+        "line": "IBM FlashSystem",
+        "tier": "high-end",
+        "nvme": true,
+        "controlEnclosureSlots": 32,
+        "maxExpansions": 0,
+        "driveOptionsTb": [
+          6.6,
+          13.2,
+          26.4,
+          52.8,
+          105.6
+        ],
+        "maxRawTb": 3379.2,
+        "maxUsableTb": 2400,
+        "notes": "2U. Senza espansioni SAS.",
+        "maxDrives": 32
+      }
+    ]
+  }
+}

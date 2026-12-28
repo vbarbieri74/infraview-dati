@@ -1,0 +1,553 @@
+{
+  "kind": "power-catalog",
+  "schemaVersion": 1,
+  "version": "2026.12.28",
+  "generatedAt": "2026-12-28T00:00:00Z",
+  "provenance": [
+    {
+      "source": "IBM Power11 Performance Report, luglio 2025",
+      "asOf": "2026-12-28",
+      "confidence": "verified",
+      "url": "https://www.midlandinfosys.com/pdf/ibm-power10-cpw-rperf-cpu-performance-benchmarks.pdf",
+      "note": "Documento IBM letto da una copia pubblica. rPerf SMT8 della configurazione con più core. CPW per core della partizione più grande pubblicata: S922, S1022, S1022s e S1122 sono misurati su partizioni da 4 core. H922 e H924 non sono nel rapporto: usati i valori di S922 e S924."
+    },
+    {
+      "source": "IBM, fine del servizio standard Power9",
+      "asOf": "2026-12-28",
+      "confidence": "verified",
+      "url": "https://public.dhe.ibm.com/systems/support/planning/notices/September.12.2024.Announcement.Power9.pdf"
+    },
+    {
+      "source": "SIXE, date dal ciclo di vita IBM (S814, E980, Power10)",
+      "asOf": "2026-12-28",
+      "confidence": "community",
+      "url": "https://sixe.eu/news/ibm-power-end-of-life"
+    },
+    {
+      "source": "endoflife.date (IBM i, RHEL, SLES)",
+      "asOf": "2026-12-28",
+      "confidence": "community",
+      "url": "https://endoflife.date/ibm-i"
+    },
+    {
+      "source": "Memoria massima e date di uscita dei modelli",
+      "asOf": "2026-12-28",
+      "confidence": "estimated",
+      "note": "Non ricontrollate, tranne la memoria dei Power11 (fonte: rivenditori)."
+    }
+  ],
+  "entries": {
+    "models": [
+      {
+        "key": "power8-s814",
+        "family": "POWER8",
+        "line": "S814",
+        "mtm": "8286-41A",
+        "formFactor": "tower/rack",
+        "sockets": 1,
+        "maxCoresPerSocket": 8,
+        "maxMemoryGb": 1024,
+        "ga": "2014-06-10",
+        "eos": "2024-05-31",
+        "eosl": null,
+        "supportStatus": "expired",
+        "rperf": {
+          "perCore": 16.9,
+          "8core": 135.6
+        }
+      },
+      {
+        "key": "power9-s914",
+        "family": "POWER9",
+        "line": "S914",
+        "mtm": "9009-41A",
+        "formFactor": "rack-4U",
+        "sockets": 1,
+        "maxCoresPerSocket": 8,
+        "maxMemoryGb": 1024,
+        "ga": "2018-02-13",
+        "eos": "2026-01-31",
+        "eosl": null,
+        "supportStatus": "expired",
+        "rperf": {
+          "perCore": 22.9,
+          "8core": 183.2
+        },
+        "cpw": {
+          "perCore": 15312
+        }
+      },
+      {
+        "key": "power9-s914-g",
+        "family": "POWER9",
+        "line": "S914",
+        "mtm": "9009-41G",
+        "formFactor": "rack-4U",
+        "sockets": 1,
+        "maxCoresPerSocket": 8,
+        "maxMemoryGb": 1024,
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 22.9,
+          "8core": 183.2
+        },
+        "cpw": {
+          "perCore": 15312
+        },
+        "notes": "Serie 2020 (variante G)."
+      },
+      {
+        "key": "power9-s922",
+        "family": "POWER9",
+        "line": "S922",
+        "mtm": "9009-22A",
+        "formFactor": "rack-2U",
+        "sockets": 2,
+        "maxCoresPerSocket": 11,
+        "maxMemoryGb": 4096,
+        "ga": "2018-02-13",
+        "eos": "2026-01-31",
+        "eosl": null,
+        "supportStatus": "expired",
+        "rperf": {
+          "perCore": 20.7,
+          "22core": 456.1
+        },
+        "cpw": {
+          "perCore": 15000
+        }
+      },
+      {
+        "key": "power9-s922-g",
+        "family": "POWER9",
+        "line": "S922",
+        "mtm": "9009-22G",
+        "formFactor": "rack-2U",
+        "sockets": 2,
+        "maxCoresPerSocket": 11,
+        "maxMemoryGb": 4096,
+        "ga": "2019-02-26",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 20.7,
+          "22core": 456.1
+        },
+        "notes": "Variante G (Power9 con SAS internal storage backplane esteso)",
+        "cpw": {
+          "perCore": 15000
+        }
+      },
+      {
+        "key": "power9-h922",
+        "family": "POWER9",
+        "line": "H922",
+        "mtm": "9223-22H",
+        "formFactor": "rack-2U",
+        "sockets": 2,
+        "maxCoresPerSocket": 11,
+        "maxMemoryGb": 4096,
+        "ga": "2018-10-26",
+        "eos": "2026-01-31",
+        "eosl": null,
+        "supportStatus": "expired",
+        "rperf": {
+          "perCore": 20.7,
+          "22core": 456.1
+        },
+        "notes": "Power9 SAP HANA-ready (H-suffix): pre-validato per workload SAP HANA in-memory",
+        "cpw": {
+          "perCore": 15000
+        }
+      },
+      {
+        "key": "power9-h924",
+        "family": "POWER9",
+        "line": "H924",
+        "mtm": "9223-42H",
+        "formFactor": "rack-4U",
+        "sockets": 2,
+        "maxCoresPerSocket": 12,
+        "maxMemoryGb": 4096,
+        "ga": "2018-10-26",
+        "eos": "2026-01-31",
+        "eosl": null,
+        "supportStatus": "expired",
+        "rperf": {
+          "perCore": 24.3,
+          "24core": 583.1
+        },
+        "notes": "Power9 SAP HANA-ready 4U (H-suffix)",
+        "cpw": {
+          "perCore": 15446
+        }
+      },
+      {
+        "key": "power9-s924",
+        "family": "POWER9",
+        "line": "S924",
+        "mtm": "9009-42A",
+        "formFactor": "rack-4U",
+        "sockets": 2,
+        "maxCoresPerSocket": 12,
+        "maxMemoryGb": 4096,
+        "ga": "2018-02-13",
+        "eos": "2026-01-31",
+        "eosl": null,
+        "supportStatus": "expired",
+        "rperf": {
+          "perCore": 24.3,
+          "24core": 583.1
+        },
+        "cpw": {
+          "perCore": 15446
+        }
+      },
+      {
+        "key": "power9-s924-g",
+        "family": "POWER9",
+        "line": "S924",
+        "mtm": "9009-42G",
+        "formFactor": "rack-4U",
+        "sockets": 2,
+        "maxCoresPerSocket": 12,
+        "maxMemoryGb": 4096,
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 24.3,
+          "24core": 583.1
+        },
+        "cpw": {
+          "perCore": 15446
+        },
+        "notes": "Serie 2020 (variante G)."
+      },
+      {
+        "key": "power9-e980",
+        "family": "POWER9",
+        "line": "E980",
+        "mtm": "9080-M9S",
+        "formFactor": "rack-5U",
+        "sockets": 16,
+        "maxCoresPerSocket": 12,
+        "maxMemoryGb": 64000,
+        "ga": "2018-08-07",
+        "eos": "2027-12-31",
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 26.5,
+          "192core": 5080.7
+        },
+        "cpw": {
+          "perCore": 14286
+        }
+      },
+      {
+        "key": "power10-s1012",
+        "family": "POWER10",
+        "line": "S1012",
+        "mtm": "9028-21B",
+        "formFactor": "rack-2U",
+        "sockets": 1,
+        "maxCoresPerSocket": 8,
+        "maxMemoryGb": 256,
+        "ga": "2024-05-21",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 29.3,
+          "8core": 234.1
+        },
+        "cpw": {
+          "perCore": 25388
+        },
+        "notes": "Non più in vendita dal 18 dicembre 2026; fine del servizio non ancora annunciata."
+      },
+      {
+        "key": "power10-s1014",
+        "family": "POWER10",
+        "line": "S1014",
+        "mtm": "9105-41B",
+        "formFactor": "tower/rack-4U",
+        "sockets": 1,
+        "maxCoresPerSocket": 24,
+        "maxMemoryGb": 1024,
+        "ga": "2022-09-08",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 28.5,
+          "24core": 683.0
+        },
+        "cpw": {
+          "perCore": 25662
+        },
+        "notes": "Non più in vendita dal 31 luglio 2026; fine del servizio non ancora annunciata."
+      },
+      {
+        "key": "power10-s1022",
+        "family": "POWER10",
+        "line": "S1022",
+        "mtm": "9105-22A",
+        "formFactor": "rack-2U",
+        "sockets": 2,
+        "maxCoresPerSocket": 20,
+        "maxMemoryGb": 4096,
+        "ga": "2022-09-08",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 25.6,
+          "40core": 1024.1
+        },
+        "cpw": {
+          "perCore": 26175
+        },
+        "notes": "Non più in vendita dal 31 luglio 2026; fine del servizio non ancora annunciata."
+      },
+      {
+        "key": "power10-s1022s",
+        "family": "POWER10",
+        "line": "S1022s",
+        "mtm": "9105-22B",
+        "formFactor": "rack-2U",
+        "sockets": 2,
+        "maxCoresPerSocket": 8,
+        "maxMemoryGb": 4096,
+        "ga": "2023-06-20",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 29.9,
+          "16core": 477.8
+        },
+        "cpw": {
+          "perCore": 26575
+        },
+        "notes": "Non più in vendita dal 31 luglio 2026; fine del servizio non ancora annunciata."
+      },
+      {
+        "key": "power10-s1024",
+        "family": "POWER10",
+        "line": "S1024",
+        "mtm": "9105-42A",
+        "formFactor": "rack-4U",
+        "sockets": 2,
+        "maxCoresPerSocket": 24,
+        "maxMemoryGb": 8192,
+        "ga": "2022-09-08",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 27.7,
+          "48core": 1331.8
+        },
+        "cpw": {
+          "perCore": 19740
+        },
+        "notes": "Non più in vendita dal 31 luglio 2026; fine del servizio non ancora annunciata."
+      },
+      {
+        "key": "power10-e1050",
+        "family": "POWER10",
+        "line": "E1050",
+        "mtm": "9043-MRX",
+        "formFactor": "rack-4U",
+        "sockets": 4,
+        "maxCoresPerSocket": 24,
+        "maxMemoryGb": 16384,
+        "ga": "2022-07-19",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 28.0,
+          "96core": 2688.9
+        },
+        "notes": "Non più in vendita dal 31 luglio 2026; fine del servizio non ancora annunciata."
+      },
+      {
+        "key": "power10-e1080",
+        "family": "POWER10",
+        "line": "E1080",
+        "mtm": "9080-HEX",
+        "formFactor": "rack-5U-system",
+        "sockets": 16,
+        "maxCoresPerSocket": 15,
+        "maxMemoryGb": 64000,
+        "ga": "2021-09-07",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 33.3,
+          "240core": 7998.6
+        },
+        "cpw": {
+          "perCore": 21942
+        },
+        "notes": "Non più in vendita dal 31 luglio 2026; fine del servizio non ancora annunciata."
+      },
+      {
+        "key": "power11-s1122",
+        "family": "POWER11",
+        "line": "S1122",
+        "mtm": "9824-22A",
+        "formFactor": "rack-2U",
+        "sockets": 2,
+        "maxCoresPerSocket": 30,
+        "maxMemoryGb": 4096,
+        "ga": "2025-07",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 25.5,
+          "60core": 1531.9
+        },
+        "cpw": {
+          "perCore": 29275
+        }
+      },
+      {
+        "key": "power11-s1124",
+        "family": "POWER11",
+        "line": "S1124",
+        "mtm": "9824-42A",
+        "formFactor": "rack-4U",
+        "sockets": 2,
+        "maxCoresPerSocket": 30,
+        "maxMemoryGb": 8192,
+        "ga": "2025-07",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 28.9,
+          "60core": 1736.8
+        },
+        "cpw": {
+          "perCore": 22432
+        }
+      },
+      {
+        "key": "power11-e1150",
+        "family": "POWER11",
+        "line": "E1150",
+        "mtm": "9043-MRU",
+        "formFactor": "rack-4U",
+        "sockets": 4,
+        "maxCoresPerSocket": 30,
+        "maxMemoryGb": 16384,
+        "ga": "2025-07",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 29.2,
+          "120core": 3503.9
+        }
+      },
+      {
+        "key": "power11-e1180",
+        "family": "POWER11",
+        "line": "E1180",
+        "mtm": "9080-HEU",
+        "formFactor": "rack-5U-system",
+        "sockets": 16,
+        "maxCoresPerSocket": 16,
+        "maxMemoryGb": 65536,
+        "ga": "2025-07",
+        "eos": null,
+        "eosl": null,
+        "supportStatus": "active",
+        "rperf": {
+          "perCore": 35.7,
+          "256core": 9141.0
+        },
+        "cpw": {
+          "perCore": 24575
+        }
+      }
+    ],
+    "osSupport": {
+      "AIX": {
+        "AIX 7.1": {
+          "eos": "2023-04-30",
+          "eosl": null,
+          "supportStatus": "expired"
+        },
+        "AIX 7.2": {
+          "eos": null,
+          "eosl": null,
+          "supportStatus": "active"
+        },
+        "AIX 7.3": {
+          "eos": null,
+          "eosl": null,
+          "supportStatus": "active"
+        }
+      },
+      "IBMi": {
+        "7.3": {
+          "eos": "2023-09-30",
+          "eosl": "2028-09-30",
+          "supportStatus": "extended"
+        },
+        "7.4": {
+          "eos": "2026-09-30",
+          "eosl": "2029-09-30",
+          "supportStatus": "extended"
+        },
+        "7.5": {
+          "eos": null,
+          "eosl": null,
+          "supportStatus": "active"
+        },
+        "7.6": {
+          "eos": null,
+          "eosl": null,
+          "supportStatus": "active"
+        }
+      },
+      "Linux": {
+        "RHEL 8": {
+          "eos": "2029-05-31",
+          "supportStatus": "active"
+        },
+        "RHEL 9": {
+          "eos": "2032-05-31",
+          "supportStatus": "active"
+        },
+        "SLES 15": {
+          "eos": "2031-07-31",
+          "supportStatus": "active"
+        },
+        "RHEL 10": {
+          "eos": "2035-05-31",
+          "supportStatus": "active"
+        }
+      }
+    },
+    "designRules": {
+      "sizing": {
+        "rperfHeadroomPct": 30,
+        "minNplus1": true,
+        "preferDualVios": true,
+        "memOverheadVioGb": 8,
+        "storageGrowthBufferPct": 30
+      }
+    }
+  }
+}
